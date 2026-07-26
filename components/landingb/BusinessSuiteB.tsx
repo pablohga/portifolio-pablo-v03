@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Users, DollarSign, TrendingUp, CheckCircle2, Wallet, UserPlus } from "lucide-react";
 
-const FeatureCard = ({ icon: Icon, title, description, items, dark }: any) => {
+const FeatureCard = ({ icon: Icon, title, description, items, dark, image }: any) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -17,6 +17,11 @@ const FeatureCard = ({ icon: Icon, title, description, items, dark }: any) => {
           : "bg-white border-slate-200 hover:border-blue-600/50"
       }`}
     >
+      {image && (
+        <div className="mb-6 overflow-hidden rounded-2xl">
+          <img src={image} alt={title} className="w-full h-auto object-cover" />
+        </div>
+      )}
       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white ${
         dark ? "bg-white/5 text-blue-400" : "bg-slate-100 text-blue-600"
       }`}>
@@ -69,6 +74,7 @@ export function BusinessSuiteB({ dark }: { dark?: boolean }) {
         <FeatureCard
           icon={Users}
           title="Sistema de Gestão de Clientes"
+          image="/images/image_manage_clients.jpeg"
           description="Transforme visitantes em clientes fiéis. Controle todo o ciclo de vida do seu lead, desde o primeiro contato até a entrega final do projeto."
           items={[
             "Funil de vendas intuitivo (Leads → Projetos)",
@@ -81,6 +87,7 @@ export function BusinessSuiteB({ dark }: { dark?: boolean }) {
         <FeatureCard
           icon={Wallet}
           title="Gestão Financeira Completa"
+          image="/images/image_manage_finances.jpeg"
           description="Tenha controle total sobre seu dinheiro. Saiba exatamente quanto está ganhando, o que tem a receber e onde pode otimizar seus lucros."
           items={[
             "Emissão de faturas e controle de pagamentos",
