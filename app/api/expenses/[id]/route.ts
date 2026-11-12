@@ -61,10 +61,11 @@ export async function PUT(
     await dbConnect();
     const { id } = params;
     const data = await request.json();
+    const { _id, __v, userId: _, ...updateData } = data;
 
     const updatedExpense = await Expense.findOneAndUpdate(
       { _id: id, userId: session.user.id }, // Garantindo que o usuário pode editar apenas seus próprios dados
-      { ...data, updatedAt: new Date() },
+      { ...updateData, updatedAt: new Date() },
       { new: true }
     );
 

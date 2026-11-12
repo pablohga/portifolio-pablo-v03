@@ -62,10 +62,11 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     await dbConnect();
     const { id } = params; // ID do serviço a ser atualizado
     const data = await request.json();
+    const { _id, __v, userId: _, ...updateData } = data;
 
     const updatedService = await Service.findOneAndUpdate(
       { _id: id, userId: session.user.id }, // Certifique-se de que o serviço pertence ao usuário autenticado
-      { ...data, updatedAt: new Date() },
+      { ...updateData, updatedAt: new Date() },
       { new: true }
     );
 

@@ -16,13 +16,14 @@ export async function PUT(
 
     await dbConnect();
     const data = await request.json();
+    const { _id, __v, userId: _, ...updateData } = data;
     
     // Create a URL-friendly ID from the name if name is being updated
-    const id = data.name ? data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : undefined;
+    const id = updateData.name ? updateData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : undefined;
     
     const category = await Category.findOneAndUpdate(
       { _id: params.id, userId: session.user.id },
-      { ...data, id, updatedAt: new Date() },
+      { ...updateData, id, updatedAt: new Date() },
       { new: true }
     );
 

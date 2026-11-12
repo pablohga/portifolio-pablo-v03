@@ -16,9 +16,10 @@ export async function PUT(
 
     await dbConnect();
     const data = await request.json();
+    const { _id, __v, userId: _, ...updateData } = data;
 
     // If isFeatured is true, unset all other featured projects for this user
-    if (data.isFeatured) {
+    if (updateData.isFeatured) {
       await Project.updateMany(
         { userId: session.user.id, _id: { $ne: params.id } },
         { $set: { isFeatured: false } }
@@ -27,7 +28,7 @@ export async function PUT(
 
     const project = await Project.findOneAndUpdate(
       { _id: params.id, userId: session.user.id },
-      { ...data, updatedAt: new Date() },
+      { ...updateData, updatedAt: new Date() },
       { new: true }
     );
 

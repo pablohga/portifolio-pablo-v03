@@ -16,10 +16,11 @@ export async function PUT(
 
     await dbConnect();
     const data = await request.json();
+    const { _id, __v, userId: _, ...updateData } = data;
 
     const testimonial = await Testimonial.findOneAndUpdate(
       { _id: params.id, userId: session.user.id },
-      { ...data, updatedAt: new Date() },
+      { ...updateData, updatedAt: new Date() },
       { new: true }
     );
 

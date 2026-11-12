@@ -236,13 +236,20 @@ export function DashboardContent({ userId }: DashboardContentProps) {
 
   async function handleCreateProject(data: Partial<Project>) {
     try {
-      const res = await fetch("/api/projects", {
-        method: "POST",
+      const projectId = data._id || data.id || editingProjectId;
+      const url = projectId ? `/api/projects/${projectId}` : "/api/projects";
+      const method = projectId ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || "Failed to save project");
+      }
 
       await fetchProjects();
       setEditingProjectId(null);

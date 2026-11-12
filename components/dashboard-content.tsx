@@ -261,8 +261,9 @@ export function DashboardContent({ userId }: DashboardContentProps) {
   async function handleCreateProject(data: Partial<Project>) {
     try {
       const tier = (session?.user?.subscriptionTier as SubscriptionTier) || 'free';
+      const projectId = data._id || editingProjectId;
 
-      if (tier === 'free') {
+      if (!projectId && tier === 'free') {
         const projectsInCategory = projects.filter(p => p.category === data.category).length;
         if (projectsInCategory >= SUBSCRIPTION_LIMITS.free.maxProjectsPerCategory) {
           toast({
@@ -274,13 +275,19 @@ export function DashboardContent({ userId }: DashboardContentProps) {
         }
       }
 
-      const res = await fetch("/api/projects", {
-        method: "POST",
+      const url = projectId ? `/api/projects/${projectId}` : "/api/projects";
+      const method = projectId ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || "Failed to save project");
+      }
 
       await fetchProjects();
       setEditingProjectId(null);
