@@ -31,9 +31,9 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { useContactSettings } from "@/hooks/use-contact-settings";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useToast } from "@/components/ui/use-toast";
+import { uploadImage } from "@/lib/upload-image";
 
 const contactSettingsSchema = z.object({
   emailTo: z.string().email("Invalid email address"),
@@ -73,7 +73,6 @@ export function ContactSettingsDialog({
   onOpenChange,
   onSubmit,
 }: ContactSettingsDialogProps) {
-  const { data: session } = useSession();
   const { toast } = useToast();
   const { settings, isLoading } = useContactSettings(userId);
 
@@ -146,20 +145,8 @@ export function ContactSettingsDialog({
                           const file = e.target.files?.[0];
                           if (!file) return;
 
-                          const userId = session?.user?.id;
-                          const currentDate = new Date();
-                          const timestamp = currentDate.toISOString().replace(/[-:.TZ]/g, "");
-                          const newFileName = `contact-${userId}-${timestamp}.${file.type.split("/")[1]}`;
-                          const renamedFile = new File([file], newFileName, { type: file.type });
-
-                          const formData = new FormData();
-                          formData.append("file", renamedFile);
-                          formData.append("upload_preset", "user-projects-imgs");
-                          formData.append("folder", `user_uploads/contact/${userId}`);
-
                           try {
-                            const res = await fetch("/api/upload", { method: "POST", body: formData });
-                            const data = await res.json();
+                            const data = await uploadImage(file, "contact");
                             if (data.secure_url) {
                               field.onChange(data.secure_url);
                               toast({ title: "Success", description: "Image uploaded successfully!", variant: "success" });

@@ -19,6 +19,7 @@ import { Hero } from "@/types/hero";
 import { useHeroData } from "@/hooks/use-hero-data";
 import { useToast } from "@/components/ui/use-toast";
 import Image from "next/image";
+import { uploadImage } from "@/lib/upload-image";
 
 const heroSchema = z.object({
   title: z.string().optional(),
@@ -62,23 +63,9 @@ export function HeroEditor({
   }, [hero, form]);
 
   async function handleImageUpload(file: File) {
-    const timestamp = new Date().toISOString().replace(/[-:.TZ]/g, "");
-    const newFileName = `${userId}-${file.name.split(".")[0].replace(/\\s+/g, "")[0]}-${timestamp}.${file.type.split("/")[1]}`;
-    const renamedFile = new File([file], newFileName, { type: file.type });
-
-    const formData = new FormData();
-    formData.append("file", renamedFile);
-    formData.append("upload_preset", "user-hero-banner");
-    formData.append("folder", `/${userId}`);
-
     try {
       setIsUploading(true);
-      const res = await fetch("https://api.cloudinary.com/v1_1/dxqsqcw5p/image/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
+      const data = await uploadImage(file, "hero");
       if (data.secure_url && data.public_id) {
         form.setValue("backgroundImage", data.secure_url);
         form.setValue("backgroundImageId", data.public_id);

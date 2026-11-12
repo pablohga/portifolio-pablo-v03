@@ -35,6 +35,7 @@ import { Category } from "@/types/category";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useToast } from "@/components/ui/use-toast";
+import { uploadImage } from "@/lib/upload-image";
 
 
 
@@ -202,29 +203,8 @@ export function ProjectDialog({
                           const file = e.target.files?.[0];
                           if (!file) return;
 
-                          const userId = session?.user?.id; // Substitua pelo ID real do usuário
-                          const currentDate = new Date();
-                          const timestamp = currentDate
-                            .toISOString()
-                            .replace(/[-:.TZ]/g, ""); // Formato: YYYYMMDDHHMMSS
-                          const newFileName = `${userId}-${file.name.split(".")[0].replace(/\s+/g, "")[0]}-${timestamp}.${file.type.split("/")[1]}`;
-                          const renamedFile = new File([file], newFileName, {
-                            type: file.type,
-                          });
-
-                          const formData = new FormData();
-                          formData.append("file", renamedFile);
-                          // formData.append("upload_preset", "your_upload_preset");  O mesmo configurado no Cloudinary
-                          formData.append("upload_preset", "user-projects-imgs"); // O mesmo configurado no Cloudinary
-                          formData.append("folder", `user_uploads/user-projects/${userId}`);
-
                           try {
-                            const res = await fetch("/api/upload", {
-                              method: "POST",
-                              body: formData,
-                            });
-
-                            const data = await res.json();
+                            const data = await uploadImage(file, "project");
                             if (data.secure_url) {
                               field.onChange(data.secure_url); // Atualiza o campo com a URL retornada
                               toast({

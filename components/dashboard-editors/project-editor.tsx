@@ -28,6 +28,7 @@ import { Category } from "@/types/category";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useToast } from "@/components/ui/use-toast";
+import { uploadImage } from "@/lib/upload-image";
 
 const projectSchema = z.object({
   title: z.string().min(2, "Title must be at least 2 characters"),
@@ -183,36 +184,8 @@ export function ProjectEditor({
                         const file = e.target.files?.[0];
                         if (!file) return;
 
-                        const userId = session?.user?.id;
-                        const currentDate = new Date();
-                        const timestamp = currentDate
-                          .toISOString()
-                          .replace(/[-:.TZ]/g, "");
-                        const fileNameWithoutExt = file.name
-                          .split(".")
-                          .slice(0, -1)
-                          .join(".");
-                        const sanitizedFileName = fileNameWithoutExt
-                          .replace(/\s+/g, "-")
-                          .replace(/[^a-zA-Z0-9-_]/g, "");
-                        const extension = file.type.split("/")[1] || file.name.split(".").pop();
-                        const newFileName = `${userId}-${sanitizedFileName}-${timestamp}.${extension}`;
-                        const renamedFile = new File([file], newFileName, {
-                          type: file.type,
-                        });
-
-                        const formData = new FormData();
-                        formData.append("file", renamedFile);
-                        formData.append("upload_preset", "user-projects-imgs");
-                        formData.append("folder", `user_uploads/user-projects/${userId}`);
-
                         try {
-                          const res = await fetch("/api/upload", {
-                            method: "POST",
-                            body: formData,
-                          });
-
-                          const data = await res.json();
+                          const data = await uploadImage(file, "project");
                           if (data.secure_url) {
                             field.onChange(data.secure_url);
                             toast({

@@ -1,45 +1,64 @@
 import { NextResponse } from "next/server";
-
-const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth-options";
+import { isRateLimited } from "@/lib/rate-limit";
+import {
+  MAX_UPLOAD_BYTES,
+  detectImageType,
+  isUploadKind,
+  uploadImageToCloudinary,
+} from "@/lib/cloudinary-upload";
 
 export async function POST(request: Request) {
+  const session = await getServerSession(authOptions);
+  const userId = session?.user?.id;
+  if (!userId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  // In-memory, so per-instance only; still stops a single client hammering us.
+  if (isRateLimited(`upload:${userId}`, 30, 60 * 60 * 1000)) {
+    return NextResponse.json({ error: "Too many uploads. Try again later." }, { status: 429 });
+  }
+
+  let data: FormData;
   try {
-    const data = await request.formData();
-    const file = data.get("file") as File | null;
+    data = await request.formData();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-    if (!file) {
-      return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
-    }
+  const kind = data.get("kind");
+  if (!isUploadKind(kind)) {
+    return NextResponse.json({ error: "Invalid upload kind" }, { status: 400 });
+  }
 
-    // Validation: Type
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      return NextResponse.json({ error: "Invalid file type. Only JPG, JPEG, PNG and WEBP are allowed" }, { status: 400 });
-    }
+  const file = data.get("file");
+  if (!(file instanceof Blob) || file.size === 0) {
+    return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return NextResponse.json({ error: "File too large. Maximum size is 4MB" }, { status: 400 });
+  }
 
-    // Validation: Size
-    if (file.size > MAX_SIZE) {
-      return NextResponse.json({ error: "File too large. Maximum size is 5MB" }, { status: 400 });
-    }
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    // Use o upload_preset(projects images) configurado no Cloudinary
-    formData.append("upload_preset", process.env.CLOUDINARY_UPLOAD_PRESET!);
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`,
-      {
-        method: "POST",
-        body: formData,
-      }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const detectedType = detectImageType(bytes);
+  if (!detectedType) {
+    return NextResponse.json(
+      { error: "Invalid file type. Only JPG, PNG and WEBP are allowed" },
+      { status: 400 }
     );
+  }
 
-    const result = await response.json();
+  try {
+    const result = await uploadImageToCloudinary(
+      new Blob([bytes], { type: detectedType }),
+      kind,
+      userId
+    );
     return NextResponse.json(result);
   } catch (error) {
-    console.error("Cloudinary upload error:", error);
-    return NextResponse.json({ error: "Failed to upload image" }, { status: 500 });
+    console.error("Upload error:", error);
+    return NextResponse.json({ error: "Failed to upload image" }, { status: 502 });
   }
 }

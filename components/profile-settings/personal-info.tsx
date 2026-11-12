@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
+import { uploadImage } from "@/lib/upload-image";
 
 const profileSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -86,24 +87,9 @@ export function PersonalInfo({ user, onAvatarUpdate }: PersonalInfoProps) {
       return;
     }
 
-    const currentDate = new Date();
-    const timestamp = currentDate.toISOString().replace(/[-:.TZ]/g, "");
-    const newFileName = `${userId}-profile-${timestamp}.${file.type.split("/")[1]}`;
-    const renamedFile = new File([file], newFileName, { type: file.type });
-
-    const formData = new FormData();
-    formData.append("file", renamedFile);
-    formData.append("upload_preset", "user-profile-pictures"); // Adjust preset as needed
-    formData.append("folder", `user_uploads/profile-pictures/${userId}`); // Adjust folder as needed
-
     try {
       setIsUploading(true);
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
+      const data = await uploadImage(file, "profile");
       if (data.secure_url) {
         form.setValue("image", data.secure_url); // Update the form state with the uploaded URL
         onAvatarUpdate(data.secure_url);

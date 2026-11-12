@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { useSEOData } from "@/hooks/use-seo-data";
 import { useToast } from "@/components/ui/use-toast";
 import Image from "next/image";
+import { uploadImage } from "@/lib/upload-image";
 
 const seoSchema = z.object({
   title: z.string().min(10, "Title must be at least 10 characters"),
@@ -65,26 +66,9 @@ export function SEOEditor({
   }, [seo, form]);
 
   async function handleImageUpload(file: File) {
-    const timestamp = new Date().toISOString().replace(/[-:.TZ]/g, "");
-    const baseName = file.name.split(".")[0].replace(/\s+/g, "");
-    const ext = (file.type.split("/")[1] || "png").replace(/[^a-z0-9]/gi, "");
-    const newFileName =
-      userId + "-" + (baseName[0] || "img") + "-" + timestamp + "." + ext;
-    const renamedFile = new File([file], newFileName, { type: file.type });
-
-    const formData = new FormData();
-    formData.append("file", renamedFile);
-    formData.append("upload_preset", "user-projects-imgs");
-    formData.append("folder", "/" + userId);
-
     try {
       setIsUploading(true);
-      const res = await fetch("https://api.cloudinary.com/v1_1/dxqsqcw5p/image/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
+      const data = await uploadImage(file, "seo");
       if (data.secure_url) {
         form.setValue("ogImage", data.secure_url);
 

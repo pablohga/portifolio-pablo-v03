@@ -17,9 +17,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Star } from "lucide-react";
 import { Testimonial } from "@/types/testimonial";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useToast } from "@/components/ui/use-toast";
+import { uploadImage } from "@/lib/upload-image";
 
 const testimonialSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -38,7 +38,6 @@ export function TestimonialEditor({
   testimonial,
   onSubmit,
 }: TestimonialEditorProps) {
-  const { data: session } = useSession();
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof testimonialSchema>>({
@@ -181,20 +180,8 @@ export function TestimonialEditor({
                         const file = e.target.files?.[0];
                         if (!file) return;
 
-                        const userId = session?.user?.id;
-                        const currentDate = new Date();
-                        const timestamp = currentDate.toISOString().replace(/[-:.TZ]/g, "");
-                        const newFileName = `${userId}-testimonial-${timestamp}.${file.type.split("/")[1]}`;
-                        const renamedFile = new File([file], newFileName, { type: file.type });
-
-                        const formData = new FormData();
-                        formData.append("file", renamedFile);
-                        formData.append("upload_preset", "user-projects-imgs");
-                        formData.append("folder", `user_uploads/testimonials/${userId}`);
-
                         try {
-                          const res = await fetch("/api/upload", { method: "POST", body: formData });
-                          const data = await res.json();
+                          const data = await uploadImage(file, "testimonial");
                           if (data.secure_url) {
                             field.onChange(data.secure_url);
                             toast({ title: "Success", description: "Image uploaded successfully!", variant: "success" });
