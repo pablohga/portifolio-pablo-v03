@@ -49,6 +49,7 @@ interface User {
   manualTierOverride: boolean; // ✅ adicionar
   createdAt: string;
   image?: string;
+  slug?: string;
 }
 
 export function UserManagement() {
@@ -224,7 +225,20 @@ export function UserManagement() {
           <TableBody>
             {filteredUsers.map((user) => (
               <TableRow key={user._id}>
-                <TableCell>{user.name}</TableCell>
+                <TableCell>
+                  {user.slug ? (
+                    <a
+                      href={`/${user.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary underline-offset-4 hover:underline"
+                    >
+                      {user.name}
+                    </a>
+                  ) : (
+                    user.name
+                  )}
+                </TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>
                   {isCurrentUserAdmin ? (
