@@ -44,7 +44,7 @@
       "AddProjects": "Adicionar Projetos",
       "Testimonials": "Testemunhos",
       "AddTestimonials": "Adicionar Testemunhos",
-      "General":"Geral",
+      "General": "Geral",
       "TemplateSelection": "Seleção de Template",
       "Portfolio": "Portfólio",
       "PortfolioSettings": "Configurações do Portfólio",
@@ -398,6 +398,114 @@
         "name": "O nome deve ter pelo menos 2 caracteres",
         "email": "Endereço de email inválido",
         "message": "A mensagem deve ter pelo menos 10 caracteres"
+      }
+    },
+    "CookieConsent": {
+      "ariaLabel": "Aviso de cookies",
+      "message": "Usamos cookies de análise (Google Analytics e Histats) para entender como o site é usado. Esses cookies só são ativados com a sua autorização. Os cookies necessários para login e segurança funcionam sempre. Veja mais na",
+      "policyLink": "Política de Privacidade",
+      "reject": "Recusar",
+      "accept": "Aceitar"
+    },
+    "PrivacyPolicy": {
+      "title": "Política de Privacidade",
+      "updated": "Última atualização: 30/11/2026",
+      "sections": {
+        "controller": {
+          "title": "1. Quem é o controlador",
+          "body": "O Portify é operado por Pablo Azevedo, com contato em [E-MAIL DE CONTATO]. O encarregado pelo tratamento de dados (DPO) pode ser contatado em admin@portify.art."
+        },
+        "data": {
+          "title": "2. Quais dados coletamos",
+          "items": [
+            {
+              "label": "Cadastro:",
+              "text": "nome, e-mail e senha. A senha é armazenada apenas em forma criptografada (hash)."
+            },
+            {
+              "label": "Login com Google:",
+              "text": "nome, e-mail e foto de perfil fornecidos pelo Google, quando você escolhe esse método."
+            },
+            {
+              "label": "Conteúdo do portfólio:",
+              "text": "textos, projetos, depoimentos e imagens que você publica."
+            },
+            {
+              "label": "Dados de clientes e financeiros:",
+              "text": "informações de clientes, serviços, despesas e relatórios que você registra no painel. Você é responsável pelos dados de terceiros que inserir."
+            },
+            {
+              "label": "Pagamentos:",
+              "text": "processados pela Stripe. O Portify não armazena número de cartão de crédito."
+            },
+            {
+              "label": "Contato:",
+              "text": "nome, e-mail e mensagem enviados pelo formulário de contato."
+            },
+            {
+              "label": "Dados de navegação:",
+              "text": "endereço IP e registros técnicos, usados para segurança e prevenção de abuso."
+            }
+          ]
+        },
+        "cookies": {
+          "title": "3. Cookies e tecnologias semelhantes",
+          "items": [
+            {
+              "label": "Necessários (sempre ativos):",
+              "text": "sessão de login e proteção contra abuso. Sem eles o serviço não funciona."
+            },
+            {
+              "label": "Análise (somente com consentimento):",
+              "text": "Google Analytics e Histats, para entender o uso do site. Esses cookies só são carregados se você clicar em “Aceitar” no aviso de cookies. Você pode mudar sua escolha limpando os dados do site no navegador."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "4. Finalidades e bases legais (LGPD, art. 7º)",
+          "items": [
+            {
+              "label": "",
+              "text": "Criar e manter sua conta e publicar seu portfólio: execução de contrato."
+            },
+            {
+              "label": "",
+              "text": "Processar assinaturas e pagamentos: execução de contrato e obrigação legal (fiscal)."
+            },
+            {
+              "label": "",
+              "text": "Enviar e-mails de conta, recuperação de senha e notificações que você ativou: execução de contrato e legítimo interesse."
+            },
+            {
+              "label": "",
+              "text": "Segurança, prevenção de fraude e cumprimento de obrigações legais: legítimo interesse e obrigação legal."
+            },
+            {
+              "label": "",
+              "text": "Análise de uso do site (Google Analytics e Histats): consentimento."
+            }
+          ]
+        },
+        "sharing": {
+          "title": "5. Com quem compartilhamos",
+          "body": "Compartilhamos dados apenas com prestadores necessários ao serviço: Stripe (pagamentos), Cloudinary (armazenamento de imagens), serviço de e-mail transacional, Google (login e análise) e Histats (análise), além dos provedores de hospedagem e banco de dados. Não vendemos seus dados."
+        },
+        "retention": {
+          "title": "6. Por quanto tempo guardamos",
+          "body": "Mantemos os dados enquanto sua conta estiver ativa. Após a exclusão da conta, removemos os dados pessoais, exceto os que devemos guardar por obrigação legal ou para defesa em processos."
+        },
+        "rights": {
+          "title": "7. Seus direitos (LGPD, art. 18)",
+          "body": "Você pode, a qualquer momento, pedir: confirmação do tratamento, acesso, correção, anonimização, portabilidade, eliminação dos dados, informação sobre compartilhamentos e revogação do consentimento. Para exercer esses direitos, escreva para admin@portify.art. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD)."
+        },
+        "security": {
+          "title": "8. Segurança",
+          "body": "Usamos conexão criptografada (HTTPS), senhas com hash, controle de acesso por usuário e limitação de requisições. Nenhum sistema é totalmente imune a incidentes; em caso de incidente relevante, comunicaremos os titulares e a ANPD conforme a lei."
+        },
+        "changes": {
+          "title": "9. Alterações",
+          "body": "Podemos atualizar esta política. A data no topo indica a última revisão. Mudanças relevantes serão comunicadas no site ou por e-mail."
+        }
       }
     }
   },

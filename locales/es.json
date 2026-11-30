@@ -162,7 +162,7 @@
         }
       }
     },
-      "Subscription": {
+    "Subscription": {
       "title": "Suscripción",
       "description": "Administra tu suscripción y la información de facturación.",
       "currentPlanFeatures": "Características del Plan Actual",
@@ -172,7 +172,7 @@
       "error": "Error",
       "errorDescription": "Error al procesar la solicitud de actualización"
     },
-      "Testimonials": {
+    "Testimonials": {
       "title": "Amado por Freelancers",
       "subtitle": "Únete a miles de freelancers exitosos que transformaron su presencia en línea.",
       "testimonial1": "Esta plataforma me ayudó a conseguir más clientes que nunca. Las plantillas de portafolio son hermosas y las opciones de personalización son infinitas.",
@@ -180,32 +180,32 @@
       "testimonial3": "La mejor inversión que hice para mi carrera como freelancer. Mi portafolio se ve profesional y atrae clientes de alta calidad."
     },
     "FAQ": {
-    "title": "Preguntas Frecuentes",
-    "subtitle": "Resuelve tus dudas sobre nuestros planes y características. Si necesitas más información, nuestro equipo siempre está disponible para ayudar.",
-    "question1": "¿Cuáles son las limitaciones del plan gratuito?",
-    "answer1": "El plan gratuito permite crear hasta 3 categorías, con 3 proyectos en cada categoría. Tendrás acceso a todas las funciones básicas del portafolio, incluyendo personalización, SEO y dominio personalizado.",
-    "question2": "¿Cómo funciona el plan Pagante?",
-    "answer2": "El plan Pagante elimina todas las limitaciones de categorías y proyectos. Puedes crear tantas categorías como desees y agregar tantos proyectos como necesites. Además, tienes acceso a temas premium y análisis avanzados.",
-    "question3": "¿Qué incluye el plan Premium?",
-    "answer3": "El plan Premium incluye todas las funcionalidades del plan Pagante, más acceso al sistema de gestión de clientes, gestión financiera, curso exclusivo sobre carrera freelance, mentoría en grupo y comunidad VIP.",
-    "question4": "¿Puedo cambiar de plan después?",
-    "answer4": "¡Sí! Puedes hacer upgrade o downgrade de tu plan en cualquier momento. Al hacer upgrade, tendrás acceso inmediato a todas las funcionalidades del nuevo plan.",
-    "question5": "¿Cómo funciona el curso de carrera freelance?",
-    "answer5": "El curso es exclusivo para suscriptores Premium e incluye módulos sobre precios, gestión de proyectos, marketing personal, captación de clientes y mucho más. El contenido se actualiza regularmente."
-  },
-  "CTA": {
-    "title": "Comienza a Crear Tu Portafolio Gratuito Hoy",
-    "subtitle": "Únete a miles de freelancers que están mostrando su trabajo y atrayendo mejores clientes con nuestra plataforma.",
-    "buttonText": "Crear Tu Portafolio",
-    "feature1": "100% Gratis",
-    "feature2": "Sin Tarjeta de Crédito",
-    "feature3": "Configura en Minutos"
-  },
-  "ClientList": {
-    "title": "Clientes",
-    "addClient": "Agregar Cliente"
-  },
-  "ServiceList": {
+      "title": "Preguntas Frecuentes",
+      "subtitle": "Resuelve tus dudas sobre nuestros planes y características. Si necesitas más información, nuestro equipo siempre está disponible para ayudar.",
+      "question1": "¿Cuáles son las limitaciones del plan gratuito?",
+      "answer1": "El plan gratuito permite crear hasta 3 categorías, con 3 proyectos en cada categoría. Tendrás acceso a todas las funciones básicas del portafolio, incluyendo personalización, SEO y dominio personalizado.",
+      "question2": "¿Cómo funciona el plan Pagante?",
+      "answer2": "El plan Pagante elimina todas las limitaciones de categorías y proyectos. Puedes crear tantas categorías como desees y agregar tantos proyectos como necesites. Además, tienes acceso a temas premium y análisis avanzados.",
+      "question3": "¿Qué incluye el plan Premium?",
+      "answer3": "El plan Premium incluye todas las funcionalidades del plan Pagante, más acceso al sistema de gestión de clientes, gestión financiera, curso exclusivo sobre carrera freelance, mentoría en grupo y comunidad VIP.",
+      "question4": "¿Puedo cambiar de plan después?",
+      "answer4": "¡Sí! Puedes hacer upgrade o downgrade de tu plan en cualquier momento. Al hacer upgrade, tendrás acceso inmediato a todas las funcionalidades del nuevo plan.",
+      "question5": "¿Cómo funciona el curso de carrera freelance?",
+      "answer5": "El curso es exclusivo para suscriptores Premium e incluye módulos sobre precios, gestión de proyectos, marketing personal, captación de clientes y mucho más. El contenido se actualiza regularmente."
+    },
+    "CTA": {
+      "title": "Comienza a Crear Tu Portafolio Gratuito Hoy",
+      "subtitle": "Únete a miles de freelancers que están mostrando su trabajo y atrayendo mejores clientes con nuestra plataforma.",
+      "buttonText": "Crear Tu Portafolio",
+      "feature1": "100% Gratis",
+      "feature2": "Sin Tarjeta de Crédito",
+      "feature3": "Configura en Minutos"
+    },
+    "ClientList": {
+      "title": "Clientes",
+      "addClient": "Agregar Cliente"
+    },
+    "ServiceList": {
       "title": "Servicios",
       "addService": "Agregar Servicio",
       "noServicesFound": "No se encontraron servicios",
@@ -251,6 +251,114 @@
       "detailedAnalytics": "Analítica Detallada",
       "financialReports": "Informes Financieros",
       "financialNotifications": "Notificaciones Financieras"
+    },
+    "CookieConsent": {
+      "ariaLabel": "Aviso de cookies",
+      "message": "Usamos cookies de análisis (Google Analytics e Histats) para entender cómo se usa el sitio. Estas cookies solo se activan con tu autorización. Las cookies necesarias para el inicio de sesión y la seguridad siempre funcionan. Más información en la",
+      "policyLink": "Política de Privacidad",
+      "reject": "Rechazar",
+      "accept": "Aceptar"
+    },
+    "PrivacyPolicy": {
+      "title": "Política de Privacidad",
+      "updated": "Última actualización: 30/11/2026",
+      "sections": {
+        "controller": {
+          "title": "1. Responsable del tratamiento",
+          "body": "Portify es operado por Pablo Azevedo, con contacto en [CORREO DE CONTACTO]. El delegado de protección de datos (DPO) puede ser contactado en admin@portify.art."
+        },
+        "data": {
+          "title": "2. Qué datos recopilamos",
+          "items": [
+            {
+              "label": "Registro:",
+              "text": "nombre, correo y contraseña. La contraseña se almacena solo en forma cifrada (hash)."
+            },
+            {
+              "label": "Inicio de sesión con Google:",
+              "text": "nombre, correo y foto de perfil proporcionados por Google, cuando eliges este método."
+            },
+            {
+              "label": "Contenido del portafolio:",
+              "text": "textos, proyectos, testimonios e imágenes que publicas."
+            },
+            {
+              "label": "Datos de clientes y financieros:",
+              "text": "información de clientes, servicios, gastos e informes que registras en el panel. Eres responsable de los datos de terceros que ingreses."
+            },
+            {
+              "label": "Pagos:",
+              "text": "procesados por Stripe. Portify no almacena números de tarjeta de crédito."
+            },
+            {
+              "label": "Contacto:",
+              "text": "nombre, correo y mensaje enviados por el formulario de contacto."
+            },
+            {
+              "label": "Datos de navegación:",
+              "text": "dirección IP y registros técnicos, usados para seguridad y prevención de abuso."
+            }
+          ]
+        },
+        "cookies": {
+          "title": "3. Cookies y tecnologías similares",
+          "items": [
+            {
+              "label": "Necesarias (siempre activas):",
+              "text": "sesión de inicio de sesión y protección contra abuso. Sin ellas el servicio no funciona."
+            },
+            {
+              "label": "Análisis (solo con consentimiento):",
+              "text": "Google Analytics e Histats, para entender el uso del sitio. Estas cookies solo se cargan si haces clic en “Aceptar” en el aviso de cookies. Puedes cambiar tu elección borrando los datos del sitio en el navegador."
+            }
+          ]
+        },
+        "purposes": {
+          "title": "4. Finalidades y bases legales (LGPD de Brasil, art. 7)",
+          "items": [
+            {
+              "label": "",
+              "text": "Crear y mantener tu cuenta y publicar tu portafolio: ejecución de contrato."
+            },
+            {
+              "label": "",
+              "text": "Procesar suscripciones y pagos: ejecución de contrato y obligación legal (fiscal)."
+            },
+            {
+              "label": "",
+              "text": "Enviar correos de cuenta, recuperación de contraseña y notificaciones que activaste: ejecución de contrato e interés legítimo."
+            },
+            {
+              "label": "",
+              "text": "Seguridad, prevención de fraude y cumplimiento de obligaciones legales: interés legítimo y obligación legal."
+            },
+            {
+              "label": "",
+              "text": "Análisis de uso del sitio (Google Analytics e Histats): consentimiento."
+            }
+          ]
+        },
+        "sharing": {
+          "title": "5. Con quién compartimos",
+          "body": "Compartimos datos solo con los proveedores necesarios para el servicio: Stripe (pagos), Cloudinary (almacenamiento de imágenes), un servicio de correo transaccional, Google (inicio de sesión y análisis) e Histats (análisis), además de los proveedores de alojamiento y base de datos. No vendemos tus datos."
+        },
+        "retention": {
+          "title": "6. Por cuánto tiempo guardamos los datos",
+          "body": "Mantenemos los datos mientras tu cuenta esté activa. Después de eliminar la cuenta, borramos los datos personales, salvo los que debamos conservar por obligación legal o para defensa en procesos."
+        },
+        "rights": {
+          "title": "7. Tus derechos (LGPD, art. 18)",
+          "body": "Puedes solicitar en cualquier momento: confirmación del tratamiento, acceso, corrección, anonimización, portabilidad, eliminación de los datos, información sobre los intercambios y revocación del consentimiento. Para ejercer estos derechos, escribe a admin@portify.art. También puedes presentar una queja ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD)."
+        },
+        "security": {
+          "title": "8. Seguridad",
+          "body": "Usamos conexión cifrada (HTTPS), contraseñas con hash, control de acceso por usuario y limitación de solicitudes. Ningún sistema es totalmente inmune a incidentes; ante un incidente relevante, notificaremos a los titulares y a la ANPD según la ley."
+        },
+        "changes": {
+          "title": "9. Cambios",
+          "body": "Podemos actualizar esta política. La fecha al inicio indica la última revisión. Los cambios relevantes se comunicarán en el sitio o por correo."
+        }
+      }
     }
   },
   "welcomeMessage": "¡Bienvenido a Portify!",
