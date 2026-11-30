@@ -46,3 +46,7 @@ app/page_dev.tsx
 app/page_old1.tsx
 app/page_original.tsx
 app/page-new.tsx
+
+.vercel
+export-allcode-to-pdf.py
+projeto_completo.pdf

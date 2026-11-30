@@ -49,7 +49,8 @@ export const authOptions: NextAuthOptions = {
           const stripeTier = await verifyStripeSubscription(email);
           if (stripeTier !== user.subscriptionTier) {
             user.subscriptionTier = stripeTier;
-            await user.save();
+            // updateOne evita a validação do schema (slug obrigatório), que falha em usuários antigos sem slug
+            await User.updateOne({ _id: user._id }, { subscriptionTier: stripeTier });
           }
 }
         return {
@@ -111,7 +112,8 @@ export const authOptions: NextAuthOptions = {
             const stripeTier = await verifyStripeSubscription(email);
             if (stripeTier !== existingUser.subscriptionTier) {
               existingUser.subscriptionTier = stripeTier;
-              await existingUser.save();
+              // updateOne evita a validação do schema (slug obrigatório) em usuários antigos
+              await User.updateOne({ _id: existingUser._id }, { subscriptionTier: stripeTier });
             }
           }
         }
