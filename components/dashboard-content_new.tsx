@@ -31,6 +31,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
+import Loading from "@/components/loading";
 const SEOEditorComponent = SEOEditor as unknown as ComponentType<{
   userId: string;
   onSubmit: (data: any) => Promise<void>;
@@ -64,7 +65,7 @@ export function DashboardContent({ userId }: DashboardContentProps) {
   }, []);
 
   if (!ready) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   async function fetchProjects() {
@@ -341,7 +342,7 @@ export function DashboardContent({ userId }: DashboardContentProps) {
   if (isLoading) {
     return (
       <div className="container mx-auto py-20 max-w-[960px]">
-        <p>Loading...</p>
+        <Loading />
       </div>
     );
   }

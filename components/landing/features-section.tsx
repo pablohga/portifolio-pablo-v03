@@ -8,6 +8,7 @@ import { LanguageContext } from "../LanguageProvider";
 import DOMPurify from "isomorphic-dompurify";
 import { useTheme } from "next-themes";
 
+import Loading from "@/components/loading";
 interface Feature {
   icon: string;
   title: string;
@@ -40,7 +41,7 @@ export function FeaturesSection({ data }: FeaturesSectionProps) {
   const { language } = useContext(LanguageContext);
 
   if (!ready) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   const defaultFeatures: Feature[] = [

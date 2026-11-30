@@ -14,6 +14,7 @@ import { useTheme } from "next-themes";
 import { DARK, LIGHT } from "@/constants/theme";
 import { LOGO_DARK, LOGO_LIGHT, ICONS } from "@/constants/assets";
 
+import Loading from "@/components/loading";
 export default function Navbar() {
   const { data: session, status } = useSession();
   const [isPortfolioPage, setIsPortfolioPage] = useState(false);
@@ -345,7 +346,7 @@ export default function Navbar() {
   };
 
   if (status === "loading") {
-    return <div className="fixed top-0 w-full h-16 flex items-center justify-center">Loading...</div>;
+    return <Loading />;
   }
 
   return isAuthenticated

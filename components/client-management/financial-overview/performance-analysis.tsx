@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { useAnalyticsData } from "@/hooks/use-analytics-data"; // Hook utilizado no analytics-section.tsx
 
+import Loading from "@/components/loading";
 interface FinancialOverviewProps {
   userId: string;
 }
@@ -84,7 +85,7 @@ export function PerformanceAnalysis({ userId }: FinancialOverviewProps) {
     }
   }, [services, clients, isLoading]);
 
-  if (isLoading) return <p>Carregando...</p>;
+  if (isLoading) return <Loading />;
 
   return (
     <Card className="p-4">

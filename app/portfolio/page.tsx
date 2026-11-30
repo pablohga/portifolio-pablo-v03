@@ -20,6 +20,7 @@ import { Category } from "@/types/category";
 import { Project } from "@/types/project";
 import { TestimonialsSection } from "@/components/testimonials-section";
 
+import Loading from "@/components/loading";
 function PortfolioContent() {
   const { template } = useTemplate();
   const [userId, setUserId] = useState<string>("");
@@ -78,7 +79,7 @@ function PortfolioContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Carregando portfólio...</div>
+        <Loading />
       </div>
     );
   }

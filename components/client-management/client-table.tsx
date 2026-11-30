@@ -47,10 +47,10 @@ export function ClientTable({ clients, onView, onEdit, onDelete }: ClientTablePr
         <TableHeader>
           <TableRow>
             <TableHead>{t("ClientTable.name")}</TableHead>
-            <TableHead>{t("ClientTable.email")}</TableHead>
-            <TableHead>{t("ClientTable.phone")}</TableHead>
-            <TableHead>{t("ClientTable.whatsapp")}</TableHead>
-            <TableHead>{t("ClientTable.document")}</TableHead>
+            <TableHead className="hidden sm:table-cell">{t("ClientTable.email")}</TableHead>
+            <TableHead className="hidden md:table-cell">{t("ClientTable.phone")}</TableHead>
+            <TableHead className="hidden md:table-cell">{t("ClientTable.whatsapp")}</TableHead>
+            <TableHead className="hidden md:table-cell">{t("ClientTable.document")}</TableHead>
             <TableHead>{t("ClientTable.actions")}</TableHead>
           </TableRow>
         </TableHeader>
@@ -65,10 +65,10 @@ export function ClientTable({ clients, onView, onEdit, onDelete }: ClientTablePr
                   {client.name}
                 </button>
               </TableCell>
-              <TableCell>{client.email}</TableCell>
-              <TableCell>{client.phone || "-"}</TableCell>
-              <TableCell>{client.whatsapp || "-"}</TableCell>
-              <TableCell>{client.document || "-"}</TableCell>
+              <TableCell className="hidden sm:table-cell break-all">{client.email}</TableCell>
+              <TableCell className="hidden md:table-cell">{client.phone || "-"}</TableCell>
+              <TableCell className="hidden md:table-cell">{client.whatsapp || "-"}</TableCell>
+              <TableCell className="hidden md:table-cell">{client.document || "-"}</TableCell>
               <TableCell>
                 <div className="flex gap-2">
                   <Button

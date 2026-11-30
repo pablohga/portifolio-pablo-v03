@@ -14,6 +14,7 @@ import i18next from "@/lib/i18next-config";
 import { useTranslation } from "react-i18next";
   
 
+import Loading from "@/components/loading";
 interface HeroSectionProps {
   data?: HeroSectionType;
 }
@@ -33,7 +34,7 @@ export default function HeroSection({ data }: HeroSectionProps) {
   //////
   // **Verifica se as traduções estão prontas antes de renderizar**
   if (!ready) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
   const defaultHeroContent = [
     {

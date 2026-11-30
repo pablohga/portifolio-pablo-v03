@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 
+import Loading from "@/components/loading";
 interface ProfitabilityReportProps {
   startDate: Date;
   endDate: Date;
@@ -70,7 +71,7 @@ export function ProfitabilityReport({ startDate, endDate, clientId }: Profitabil
   }, [startDate, endDate, clientId]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

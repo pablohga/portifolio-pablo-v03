@@ -20,6 +20,7 @@ import {
 import { ExpenseDialog } from "./expense-dialog";
 
 // ✅ Interface alinhada com o novo modelo
+import Loading from "@/components/loading";
 interface Expense {
   _id: string;
   title: string;
@@ -118,7 +119,7 @@ export function ExpenseList({ userId }: ExpenseListProps) {
     .reduce((s, e) => s + (Number(e.amount) || 0), 0);
   const fmt = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
-  if (isLoading) return <div>Carregando...</div>;
+  if (isLoading) return <Loading />;
 
   return (
     <div className="space-y-4">

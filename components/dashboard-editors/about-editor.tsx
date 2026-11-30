@@ -20,6 +20,7 @@ import { Trash2 } from "lucide-react";
 import { RichTextEditor } from "../rich-text-editor";
 import { useAboutData } from "@/hooks/use-about-data";
 
+import Loading from "@/components/loading";
 const featureSchema = z.object({
   icon: z.string().min(1, "Icon is required"),
   title: z.string().min(1, "Title is required"),
@@ -87,7 +88,7 @@ export function AboutEditor({
   }
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   return (

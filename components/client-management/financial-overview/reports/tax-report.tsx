@@ -14,6 +14,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 
+import Loading from "@/components/loading";
 interface TaxReportProps {
   startDate: Date;
   endDate: Date;
@@ -69,7 +70,7 @@ export function TaxReport({ startDate, endDate, clientId }: TaxReportProps) {
   }, [startDate, endDate, clientId]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

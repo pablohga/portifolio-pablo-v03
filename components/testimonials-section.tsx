@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import Image from "next/image";
 import { Testimonial } from "@/types/testimonial";
 
+import Loading from "@/components/loading";
 interface TestimonialsSectionProps {
   userId?: string;
   initialTestimonials?: Testimonial[];
@@ -54,7 +55,7 @@ export function TestimonialsSection({
       <section id="testimonials" className="py-24 bg-background">
         <div className="container px-4 mx-auto text-center">
           <h2 className="text-4xl font-bold mb-4"> {title}</h2>
-          <p className="text-muted-foreground">Carregando depoimentos...</p>
+          <Loading />
         </div>
       </section>
     );

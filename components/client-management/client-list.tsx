@@ -9,6 +9,7 @@ import { ClientTable } from "./client-table";
 import { ClientDetailsModal } from "./client-details-modal";
 import { useToast } from "@/components/ui/use-toast";
 
+import Loading from "@/components/loading";
 interface Client {
   _id: string;
   name: string;
@@ -99,7 +100,7 @@ export function ClientList({ userId }: ClientListProps) {
   }
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   return (

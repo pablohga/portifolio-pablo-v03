@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { ExpenseDialog } from "./expense-dialog";
 
+import Loading from "@/components/loading";
 interface Service {
   _id: string;
   clientId: string;
@@ -150,7 +151,7 @@ export function ServiceList({ userId }: ServiceListProps) {
 
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   return (

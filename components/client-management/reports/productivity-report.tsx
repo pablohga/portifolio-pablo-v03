@@ -15,6 +15,7 @@ import {
   YAxis,
 } from "recharts";
 
+import Loading from "@/components/loading";
 interface ProductivityReportProps {
   userId: string;
   dateRange: DateRange;
@@ -73,7 +74,7 @@ export function ProductivityReport({
   }, [userId, dateRange, selectedClient, selectedStatus]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

@@ -29,6 +29,7 @@ import Image from "next/image";
 import { useToast } from "@/components/ui/use-toast";
 import { uploadImage } from "@/lib/upload-image";
 
+import Loading from "@/components/loading";
 const contactSettingsSchema = z.object({
   emailTo: z.string().email("Invalid email address"),
   emailService: z.enum(["resend", "smtp"]),
@@ -107,7 +108,7 @@ export function ContactSettingsEditor({
   }
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   return (

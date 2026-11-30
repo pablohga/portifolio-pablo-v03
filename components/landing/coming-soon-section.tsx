@@ -6,6 +6,7 @@ import { Bell, DollarSign, Users, FileText, PieChart, Calendar } from "lucide-re
 import { useTranslation } from "react-i18next";
 import DOMPurify from "isomorphic-dompurify";
 
+import Loading from "@/components/loading";
 const iconComponents = {
   Bell,
   DollarSign,
@@ -29,7 +30,7 @@ export function ComingSoonSection() {
   const { t, ready } = useTranslation();
   
   if (!ready) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   const features: Feature[] = [

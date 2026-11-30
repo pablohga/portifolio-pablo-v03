@@ -21,6 +21,7 @@ import { useToast } from "@/components/ui/use-toast";
 import Image from "next/image";
 import { uploadImage } from "@/lib/upload-image";
 
+import Loading from "@/components/loading";
 const heroSchema = z.object({
   title: z.string().optional(),
   subtitle: z.string().optional(),
@@ -95,7 +96,7 @@ export function HeroEditor({
   }
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   return (

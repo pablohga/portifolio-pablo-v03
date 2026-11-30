@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
+import Loading from "@/components/loading";
 interface RevenueReportProps {
   startDate: Date;
   endDate: Date;
@@ -61,7 +62,7 @@ export function RevenueReport({ startDate, endDate, clientId }: RevenueReportPro
   }, [startDate, endDate, clientId]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

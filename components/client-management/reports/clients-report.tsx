@@ -15,6 +15,7 @@ import {
 import { formatCurrency } from "@/lib/utils";
 import { Pie, PieChart, ResponsiveContainer, Tooltip, Cell } from "recharts";
 
+import Loading from "@/components/loading";
 interface ClientsReportProps {
   userId: string;
   dateRange: DateRange;
@@ -69,7 +70,7 @@ export function ClientsReport({
   }, [userId, dateRange, selectedStatus]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

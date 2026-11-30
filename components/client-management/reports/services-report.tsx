@@ -22,6 +22,7 @@ import {
   YAxis,
 } from "recharts";
 
+import Loading from "@/components/loading";
 interface ServicesReportProps {
   userId: string;
   dateRange: DateRange;
@@ -86,7 +87,7 @@ export function ServicesReport({
   }, [userId, dateRange, selectedClient, selectedStatus, selectedServiceType]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (!data) {

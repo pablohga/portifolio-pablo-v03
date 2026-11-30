@@ -13,6 +13,7 @@ import { useAnalyticsFilters } from "@/hooks/use-analytics-filters";
 import { useTranslation } from "react-i18next";
 import { Service } from "@/types/service";
 
+import Loading from "@/components/loading";
 interface AnalyticsSectionProps {
   userId: string;
 }
@@ -41,7 +42,7 @@ export function AnalyticsSection({ userId }: AnalyticsSectionProps) {
   };
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   return (

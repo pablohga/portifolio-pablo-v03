@@ -24,6 +24,7 @@ import { useToast } from "@/components/ui/use-toast";
 import Image from "next/image";
 import { uploadImage } from "@/lib/upload-image";
 
+import Loading from "@/components/loading";
 const seoSchema = z.object({
   title: z.string().min(10, "Title must be at least 10 characters"),
   description: z.string().min(50, "Description must be at least 50 characters").max(160, "Description must not exceed 160 characters"),
@@ -100,7 +101,7 @@ export function SEOEditor({
   }
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   return (
